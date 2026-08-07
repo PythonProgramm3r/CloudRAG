@@ -19,7 +19,7 @@ def ingest_directory_to_db(storage_path, collection):
                 
                 file_path = os.path.join(storage_path, filename)
                 
-                if filename.endswith(".txt"):
+                if filename.lower().endswith(".txt"):
                     with open(file_path, "r", encoding="utf-8") as f:
                         content = f.read()
                         if content.strip():
@@ -53,7 +53,7 @@ def render_research_qa_tab(storage_path):
 
     try:
         collection = get_vector_db(storage_path)
-        if any(f.endswith('.txt') or f.endswith('.pdf') for f in os.listdir(storage_path)):
+        if any(f.lower().endswith('.txt') or f.lower().endswith('.pdf') for f in os.listdir(storage_path)):
             ingest_directory_to_db(storage_path, collection)
     except Exception as e:
         st.error(f"Could not initialize database: {e}")
