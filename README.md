@@ -33,7 +33,11 @@ This repository contains a Retrieval-Augmented Generation (RAG) web application 
    `export GOOGLE_CLOUD_LOCATION="us-central1"`
 6. Run the Streamlit application:
    `streamlit run app.py`
+s GOOGLE_CLOUD_PROJECT=your-project-id,GOOGLE_CLOUD_LOCATION=us-central1`
 
 ### Cloud Deployment
-The repository includes a `Dockerfile` for deployment to Google Cloud Run. From the project root, execute the following command to build and deploy the container automatically:
-`gcloud run deploy treasury-assessment-app --source . --port 8080 --region us-central1 --allow-unauthenticated --set-env-vars GOOGLE_CLOUD_PROJECT=your-project-id,GOOGLE_CLOUD_LOCATION=us-central1`
+The repository includes a `Dockerfile` for deployment to Google Cloud Run. From the project root, execute the following command to build and deploy the container automatically. 
+
+*Note: The `--memory=2Gi` flag is required to ensure the container has sufficient RAM to process document embeddings via PyMuPDF and ChromaDB without encountering an Out of Memory (OOM) termination.*
+
+`gcloud run deploy treasury-assessment-app --source . --port 8080 --region us-central1 --allow-unauthenticated --memory=2Gi --set-env-vars GOOGLE_CLOUD_PROJECT=your-project-id,GOOGLE_CLOUD_LOCATION=us-central1`
