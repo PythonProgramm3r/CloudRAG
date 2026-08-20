@@ -1,4 +1,4 @@
-# Treasury IT Specialist (AI) Assessment - Secure Document Agent
+# Specialist (AI)  - Secure Document Agent
 
 ## Overview
 This repository contains a Retrieval-Augmented Generation (RAG) web application designed to securely search and query private domain knowledge. The application allows users to upload PDF and TXT documents, indexes them into a vector database, and leverages a generative AI model to answer complex questions based strictly on the uploaded context.
